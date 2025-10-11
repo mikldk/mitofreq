@@ -101,8 +101,10 @@ extend_profile <- function(variants,
   # tlhg <- "H"
   # range <- parse_range("16024-576")
   
-  if (grepl(" ", variants)) {
-    variants <- strsplit(variants, " ", fixed = TRUE)[[1L]]
+  if (length(variants) == 1L) {
+    if (any(grepl(" ", variants))) {
+      variants <- strsplit(variants, " ", fixed = TRUE)[[1L]]
+    } 
   }
   
   tlhg <- unique(tlhg)
