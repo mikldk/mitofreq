@@ -56,21 +56,21 @@ xtabs(~ ExcludeReason, d_helix, addNA = TRUE)
 ```
 
     ## ExcludeReason
-    ## More than one reference  Variant only seen once                    <NA> 
-    ##                     638                    3120                   10346
+    ## Not a single base variant    Variant only seen once                      <NA> 
+    ##                       697                      1799                     11608
 
 ``` r
 head(d_gnomAD)
 ```
 
     ## # A tibble: 6 × 8
-    ##   Position Ref   Alt    HGHomN N_TLHG     n          TLHG       ExcludeReason
-    ##      <int> <chr> <chr>   <int> <list>     <list>     <list>     <chr>        
-    ## 1        3 T     C          19 <int [29]> <int [29]> <chr [29]> <NA>         
-    ## 2        6 C     CCTCAA      0 <int [29]> <int [29]> <chr [29]> No variants  
-    ## 3        7 A     G           0 <int [29]> <int [29]> <chr [29]> No variants  
-    ## 4        8 G     T           5 <int [29]> <int [29]> <chr [29]> <NA>         
-    ## 5        9 G     A          15 <int [29]> <int [29]> <chr [29]> <NA>         
+    ##   Position Ref   Alt    HGHomN N_TLHG     n          TLHG       ExcludeReason   
+    ##      <int> <chr> <chr>   <int> <list>     <list>     <list>     <chr>           
+    ## 1        3 T     C          19 <int [29]> <int [29]> <chr [29]> <NA>            
+    ## 2        6 C     CCTCAA      0 <int [29]> <int [29]> <chr [29]> Not a single ba…
+    ## 3        7 A     G           0 <int [29]> <int [29]> <chr [29]> No variants     
+    ## 4        8 G     T           5 <int [29]> <int [29]> <chr [29]> <NA>            
+    ## 5        9 G     A          15 <int [29]> <int [29]> <chr [29]> <NA>            
     ## 6       10 T     C          11 <int [29]> <int [29]> <chr [29]> <NA>
 
 ``` r
@@ -78,8 +78,10 @@ xtabs(~ ExcludeReason, d_gnomAD, addNA = TRUE)
 ```
 
     ## ExcludeReason
-    ## More than one reference             No variants                    <NA> 
-    ##                    2350                    5761                   10053
+    ##               No variants Not a single base variant    Variant only seen once 
+    ##                      5711                      2394                      1731 
+    ##                      <NA> 
+    ##                      8328
 
 ## SNV frequency information
 
@@ -90,12 +92,12 @@ head(d_helix_refined_long)
     ## # A tibble: 6 × 7
     ##   Position Ref   TLHG      n Base  Type  N_TLHG
     ##      <int> <chr> <chr> <int> <chr> <chr>  <int>
-    ## 1       10 T     H         7 C     Alt    71376
-    ## 2       10 T     H     71369 T     Ref    71376
-    ## 3       16 A     C         1 T     Alt     3083
-    ## 4       16 A     C      3082 A     Ref     3083
-    ## 5       16 A     H         7 T     Alt    71376
-    ## 6       16 A     H     71369 A     Ref    71376
+    ## 1        5 A     H     71375 A     Ref    71376
+    ## 2       10 T     H         7 C     Alt    71376
+    ## 3       10 T     H     71369 T     Ref    71376
+    ## 4       12 T     D      2274 T     Ref     2275
+    ## 5       16 A     C         1 T     Alt     3083
+    ## 6       16 A     C      3082 A     Ref     3083
 
 ``` r
 head(d_gnomAD_refined_long)

@@ -15,7 +15,7 @@ A tibble with 28,751 rows and 6 columns:
 \item{n}{Number of individuals in the TLHG with the \code{Base}.}
 \item{Base}{The \code{Base} that \code{n} is a frequency of.}
 \item{Type}{The \code{Base} type (either reference or variant).}
-\item{N_TLHG}{Number of individuals in the TLHG (note, position specific).}
+\item{N_TLHG}{Number of individuals in the TLHG (note, specific to the position and, for a variant, to the variant).}
 }
 }
 }

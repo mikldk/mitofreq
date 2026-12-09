@@ -47,7 +47,7 @@
 #'   \item{n}{Number of individuals in the TLHG with the `Base`.}
 #'   \item{Base}{The `Base` that `n` is a frequency of.}
 #'   \item{Type}{The `Base` type (either reference or variant).}
-#'   \item{N_TLHG}{Number of individuals in the TLHG (note, position specific).}
+#'   \item{N_TLHG}{Number of individuals in the TLHG (note, specific to the position and, for a variant, to the variant).}
 #' }
 #' @source <https://gnomad.broadinstitute.org/news/2020-11-gnomad-v3-1-mitochondrial-dna-variants/>
 "d_gnomAD_refined_long"

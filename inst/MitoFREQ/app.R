@@ -22,7 +22,7 @@ fmt <- function(x, digits = 0, ...) {
 }
 
 
-ui <- navbarPage("MitoFREQ",
+ui <- navbarPage(paste0("MitoFREQ v", packageVersion("mitofreq")),
                  
                  tabPanel("Input",
                           
@@ -287,12 +287,12 @@ ui <- navbarPage("MitoFREQ",
                                  
                                  h3("SNV exclusion criteria notes"),
                                  tags$ul(
-                                   tags$li("SNVs with more than one reference were excluded."),
+                                   tags$li("Indels were ignored (only single base variants were used)."),
                                    tags$ul(
                                      tags$li("Exclusions can be summarised by ", tags$code("d_helix |> count(ExcludeReason)"), "."),
                                      tags$li("Exclusions can be summarised by ", tags$code("d_gnomAD |> count(ExcludeReason)"), ".")
                                    ),
-                                   tags$li("SNVs must have been seen at least twice (globally, not within TLHG)."),
+                                   tags$li("SNVs must have been seen at least twice (globally, not within TLHG). Only the SNV seen once is excluded, not other SNVs at the same position."),
                                    tags$ul(
                                      tags$li("Try e.g. Example 8 where the TLHG frequency is only 1."),
                                      tags$li("More details can be found in R: ", tags$code("d_helix_refined_long |> filter(n == 1L)"), "."),

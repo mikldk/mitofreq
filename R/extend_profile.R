@@ -158,6 +158,11 @@ extend_profile <- function(variants,
   d_variants_ignored <- d_profile |> 
     dplyr::anti_join(d_tmp_SNP_HG, by = "Position")
 
+  # Variants where the base is not in d_SNV (for this TLHG): the position is not
+  # used, otherwise the frequency of the reference base would be used for it.
+  d_variants_no_base <- d_profile |> 
+    dplyr::anti_join(d_tmp_SNP_HG, by = c("Position", "Base"))
+
   d_only_SNV <- d_profile_ref_free |>
     dplyr::semi_join(d_tmp_range, by = "Position") |> 
     dplyr::semi_join(d_tmp_SNP_HG, by = "Position")
@@ -165,6 +170,7 @@ extend_profile <- function(variants,
   # Extend by ALL positions:
   d_all_SNV_prob <- d_tmp_SNP_HG |> 
     dplyr::semi_join(d_tmp_range, by = "Position") |> 
+    dplyr::anti_join(d_variants_no_base, by = "Position") |> 
     dplyr::left_join(d_only_SNV |> dplyr::select(Position, rCRS, Base, Variant), by = c("Position", "Base")) |> 
     dplyr::select(-TLHG) |> 
     dplyr::group_by(Position) |> 

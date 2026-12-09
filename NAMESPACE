@@ -5,14 +5,16 @@ export(extend_profile)
 export(parse_range)
 export(positions_from_variants)
 export(run_mitofreq_shiny_app)
-importFrom(dplyr,anti_join)
-importFrom(dplyr,filter)
-importFrom(dplyr,group_by)
-importFrom(dplyr,left_join)
-importFrom(dplyr,mutate)
-importFrom(dplyr,pull)
-importFrom(dplyr,rename)
-importFrom(dplyr,select)
-importFrom(dplyr,semi_join)
-importFrom(dplyr,summarise)
+importFrom(dplyr,
+  anti_join,
+  filter,
+  group_by,
+  left_join,
+  mutate,
+  pull,
+  rename,
+  select,
+  semi_join,
+  summarise
+)
 importFrom(tibble,tibble)
